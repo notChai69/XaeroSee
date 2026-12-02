@@ -79,19 +79,25 @@ final class PlayerFilterScreen extends Screen {
             });
         }
 
-        input = addRenderableWidget(new EditBox(font, left, 55, panelWidth - 70, 20, label("nick")));
+        String distantMode = PlayerFilters.distantModels() ? "on" : "off";
+        button(label("distant_models." + distantMode), left, 53, panelWidth, () -> {
+            PlayerFilters.toggleDistantModels();
+            saveAndRefresh();
+        }).setTooltip(Tooltip.create(label("distant_models.tooltip")));
+
+        input = addRenderableWidget(new EditBox(font, left, 79, panelWidth - 70, 20, label("nick")));
         input.setMaxLength(32);
         input.setHint(label("nick"));
         input.setValue(draft);
         input.setResponder(this::updateSuggestions);
-        button(label("add"), right - 66, 55, 66, () -> add(draft.strip()));
+        button(label("add"), right - 66, 79, 66, () -> add(draft.strip()));
 
-        var saved = button(label("saved"), left, 81, half - 2, () -> showTab(false));
-        var tab = button(label("online"), left + half + 2, 81, half - 2, () -> showTab(true));
+        var saved = button(label("saved"), left, 105, half - 2, () -> showTab(false));
+        var tab = button(label("online"), left + half + 2, 105, half - 2, () -> showTab(true));
         saved.active = fromTab;
         tab.active = !fromTab;
 
-        listTop = 106;
+        listTop = 130;
         int rowsPerPage = Math.max(1, (height - listTop - 44) / ROW_HEIGHT);
         var rules = PlayerFilters.players();
         var online = fromTab ? listedPlayers() : List.<PlayerInfo>of();

@@ -40,7 +40,7 @@ public final class PlayerFilters {
         }
     }
 
-    private record Settings(Mode map, Mode world, List<PlayerRule> players) {}
+    private record Settings(Mode map, Mode world, List<PlayerRule> players, Boolean distantModels) {}
 
     private static final Logger LOGGER = LoggerFactory.getLogger("XaeroSee");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -48,11 +48,20 @@ public final class PlayerFilters {
     private static final Map<String, PlayerRule> PLAYERS = new LinkedHashMap<>();
     private static Mode map = Mode.ALL;
     private static Mode world = Mode.ALL;
+    private static boolean distantModels = true;
 
     private PlayerFilters() {}
 
     public static Mode mode(Surface surface) {
         return surface == Surface.MAP ? map : world;
+    }
+
+    static boolean distantModels() {
+        return distantModels;
+    }
+
+    static void toggleDistantModels() {
+        distantModels = !distantModels;
     }
 
     static List<PlayerRule> players() {
@@ -126,6 +135,10 @@ public final class PlayerFilters {
         };
     }
 
+    static boolean allowsWorldName(String name) {
+        return world == Mode.ALL || (world == Mode.SELECTED && includes(name, Surface.WORLD));
+    }
+
     private static boolean includes(String name, Surface surface) {
         var rule = PLAYERS.get(key(name));
         return rule != null && rule.includes(surface);
@@ -146,6 +159,7 @@ public final class PlayerFilters {
             }
             map = settings.map() == null ? Mode.ALL : settings.map();
             world = settings.world() == null ? Mode.ALL : settings.world();
+            distantModels = settings.distantModels() == null || settings.distantModels();
             if (settings.players() != null) {
                 for (var rule : settings.players()) {
                     if (rule != null && validName(rule.name())) {
@@ -163,7 +177,7 @@ public final class PlayerFilters {
         try {
             Files.createDirectories(FILE.getParent());
             try (var writer = Files.newBufferedWriter(temporary)) {
-                GSON.toJson(new Settings(map, world, players()), writer);
+                GSON.toJson(new Settings(map, world, players(), distantModels), writer);
             }
             try {
                 Files.move(temporary, FILE, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);

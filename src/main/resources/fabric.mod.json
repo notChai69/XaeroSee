@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "xaeroplayerfilter",
-  "version": "1.0.0",
+  "version": "1.1.4",
   "name": "XaeroSee",
-  "description": "Choose whose markers appear on Xaero's maps and in the world.",
+  "description": "Choose whose markers and distant player models appear with Xaero's maps.",
   "icon": "assets/xaeroplayerfilter/xaerosee.png",
   "environment": "client",
   "entrypoints": {

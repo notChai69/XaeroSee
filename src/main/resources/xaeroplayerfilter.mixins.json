@@ -2,6 +2,6 @@
   "required": true,
   "package": "dev.xaeroplayerfilter.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["MinimapTrackerMixin", "WorldMapTrackerMixin", "EntityRadarMixin"],
+  "client": ["MinimapTrackerMixin", "WorldMapTrackerMixin", "EntityRadarMixin", "LevelExtractorMixin", "WorldTrackerMarkerMixin", "LevelRenderStateMixin", "LevelRendererMixin", "GameRendererAccessor"],
   "injectors": { "defaultRequire": 1 }
 }

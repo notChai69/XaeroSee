@@ -16,6 +16,7 @@ public final class PlayerFilterClient implements ClientModInitializer {
             new KeyMapping("key.xaeroplayerfilter.open", InputConstants.KEY_F7, category)
         );
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            TrackedPlayerModels.tick(client);
             while (key.consumeClick()) {
                 if (client.gui.screen() == null) {
                     client.gui.setScreen(new PlayerFilterScreen(null));
