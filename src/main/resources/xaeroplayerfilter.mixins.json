@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.xaeroplayerfilter.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["MinimapTrackerMixin", "WorldMapTrackerMixin", "EntityRadarMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
